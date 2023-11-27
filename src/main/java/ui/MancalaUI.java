@@ -21,7 +21,11 @@ import mancala.PitNotFoundException;
 import mancala.Player;
 import mancala.Saver;
 import mancala.UserProfile;
+import java.nio.file.Files;
 import java.io.File;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
 import java.io.IOException;
 import java.io.Serializable;
 
@@ -508,6 +512,11 @@ public class MancalaUI extends JFrame {
     }
 
     private Serializable loadFile()  throws IOException{
+        final Path current = Paths.get(System.getProperty("user.dir"));
+        final Path assetsFolder = current.resolve("assets");
+        if(!Files.exists(assetsFolder)){
+            new File(assetsFolder.toString()).mkdir();
+        } 
         final JFileChooser chooser = new JFileChooser(new File("./assets"));
         chooser.showOpenDialog(null);
         try {
